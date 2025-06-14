@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mars Communication Protocol</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="mars-bg"></div>
+    
+    <div id="loading-screen" class="screen active">
+        <div class="logo">
+            <h1>🔴 MARS COMM</h1>
+            <p>Establishing quantum entanglement...</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-screen" class="screen">
+        <header>
+            <h1>🔴 Mars Communication Protocol</h1>
+            <div class="connection-status">
+                <span id="status-indicator">●</span>
+                <span id="status-text">Connecting...</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="mission-brief">
+                <h2>Mission Parameters</h2>
+                <p>Communication delay: <span id="delay-time">8-22 minutes</span></p>
+                <p>Connected astronauts: <span id="peer-count">0</span></p>
+                <p>Your location: <span id="user-location">Earth</span></p>
+            </div>
+
+            <div class="action-buttons">
+                <button id="compose-btn" class="primary-btn">📡 Compose Message</button>
+                <button id="inbox-btn" class="secondary-btn">📥 Check Inbox</button>
+            </div>
+
+            <div class="chat-log" id="activity-log">
+                <h3>Mission Log</h3>
+                <div class="log-entries"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="compose-screen" class="screen">
+        <header>
+            <button id="back-to-main" class="back-btn">← Back</button>
+            <h2>📡 Message Composition</h2>
+        </header>
+
+        <div class="compose-container">
+            <div class="ai-assistant">
+                <div class="assistant-header">
+                    <h3>🤖 Communication Assistant</h3>
+                    <p>I'll help you craft your interplanetary message</p>
+                </div>
+                <div class="chat-window" id="compose-chat">
+                    <div class="ai-message">
+                        <p>Hello! I'm here to help you compose your message for transmission to Mars/Earth. What would you like to communicate? I'll help you refine your thoughts and create a comprehensive message structure.</p>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="compose-input" placeholder="Describe what you want to communicate...">
+                    <button id="send-compose" class="send-btn">Send</button>
+                </div>
+            </div>
+
+            <div class="message-preview">
+                <h3>Message Summary</h3>
+                <div id="message-summary" class="summary-box">
+                    <p class="placeholder">Your message summary will appear here...</p>
+                </div>
+                <button id="finalize-message" class="primary-btn" disabled>🚀 Transmit Message</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="transmission-screen" class="screen">
+        <header>
+            <h2>📡 Transmitting to Mars</h2>
+        </header>
+
+        <div class="transmission-container">
+            <div class="transmission-visual">
+                <div class="earth">🌍</div>
+                <div class="signal-path">
+                    <div class="signal-beam"></div>
+                    <div class="data-packets" id="data-packets"></div>
+                </div>
+                <div class="mars">🔴</div>
+            </div>
+
+            <div class="transmission-info">
+                <h3>Transmission Status</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="transmission-progress"></div>
+                </div>
+                <p>Data packets sent: <span id="packets-sent">0</span> / <span id="total-packets">0</span></p>
+                <p>Estimated time remaining: <span id="time-remaining">Calculating...</span></p>
+                <p>Signal strength: <span id="signal-strength">Strong</span></p>
+            </div>
+
+            <div class="packet-log">
+                <h4>Transmission Log</h4>
+                <div id="packet-details"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="inbox-screen" class="screen">
+        <header>
+            <button id="back-to-main-inbox" class="back-btn">← Back</button>
+            <h2>📥 Incoming Transmissions</h2>
+        </header>
+
+        <div class="inbox-container">
+            <div class="message-list" id="message-list">
+                <div class="no-messages">
+                    <p>🛰️ Scanning for incoming transmissions...</p>
+                    <p>No messages detected</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="receive-screen" class="screen">
+        <header>
+            <button id="back-to-inbox" class="back-btn">← Back to Inbox</button>
+            <h2>📥 Receiving Transmission</h2>
+        </header>
+
+        <div class="receive-container">
+            <div class="reception-visual">
+                <div class="mars">🔴</div>
+                <div class="signal-path reverse">
+                    <div class="signal-beam"></div>
+                    <div class="data-packets incoming" id="incoming-packets"></div>
+                </div>
+                <div class="earth">🌍</div>
+            </div>
+
+            <div class="reception-info">
+                <h3>Reception Status</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="reception-progress"></div>
+                </div>
+                <p>Data packets received: <span id="packets-received">0</span> / <span id="total-incoming-packets">0</span></p>
+                <p>Reconstruction status: <span id="reconstruction-status">Waiting for data...</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="message-screen" class="screen">
+        <header>
+            <button id="back-to-inbox-msg" class="back-btn">← Back to Inbox</button>
+            <h2>📨 Message from <span id="sender-name">Mars</span></h2>
+        </header>
+
+        <div class="message-container">
+            <div class="ai-interpreter">
+                <div class="interpreter-header">
+                    <h3>🤖 Message Interpreter</h3>
+                    <p>I'll help you understand this transmission</p>
+                </div>
+                <div class="chat-window" id="message-chat">
+                    <!-- AI interpretation will appear here -->
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="message-input" placeholder="Ask about this message...">
+                    <button id="send-message-query" class="send-btn">Send</button>
+                </div>
+            </div>
+
+            <div class="message-actions">
+                <button id="reply-btn" class="primary-btn">📡 Send Reply</button>
+                <button id="archive-btn" class="secondary-btn">📁 Archive</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
