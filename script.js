@@ -121,7 +121,7 @@ class MarsComm {
         const timestamp = new Date().toLocaleTimeString();
         entry.textContent = `[${timestamp}] ${message}`;
         logEntries.appendChild(entry);
-        logEntries.scroll Top = logEntries.scrollHeight;
+        logEntries.scrollTop = logEntries.scrollHeight;
     }
 
     async sendComposeMessage() {
@@ -558,4 +558,3 @@ let marsComm;
 document.addEventListener('DOMContentLoaded', () => {
     marsComm = new MarsComm();
 });
-
